@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concussion Recovery Guide for High School Students</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #1f2937;
+            --light: #f3f4f6;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: var(--light);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+        }
+
+        .disclaimer {
+            background: var(--warning);
+            color: var(--dark);
+            padding: 1rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .disclaimer strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            list-style: none;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            display: block;
+            padding: 0.5rem 1rem;
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        section {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        section h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        section h3 {
+            color: var(--dark);
+            margin: 1.5rem 0 1rem;
+        }
+
+        /* Emergency Box */
+        .emergency-box {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-left: 5px solid var(--danger);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .emergency-box h3 {
+            color: var(--danger);
+            margin-top: 0;
+        }
+
+        .emergency-box ul {
+            margin-left: 1.5rem;
+        }
+
+        /* Symptom Grid */
+        .symptom-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .symptom-card {
+            background: var(--light);
+            padding: 1.25rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .symptom-card h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .symptom-card ul {
+            margin-left: 1.25rem;
+            font-size: 0.95rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 1rem 0 1rem 1.5rem;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .timeline-item:last-child {
+            border-bottom: none;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 1.25rem;
+            width: 16px;
+            height: 16px;
+            background: var(--white);
+            border: 4px solid var(--primary);
+            border-radius: 50%;
+        }
+
+        .timeline-item h4 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Return to Play Steps */
+        .steps-container {
+            counter-reset: step;
+        }
+
+        .step {
+            display: flex;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--light);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            align-items: flex-start;
+            transition: transform 0.2s ease;
+        }
+
+        .step:hover {
+            transform: translateX(5px);
+        }
+
+        .step-number {
+            counter-increment: step;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .step-number::before {
+            content: counter(step);
+        }
+
+        .step-content h4 {
+            margin-bottom: 0.25rem;
+            color: var(--dark);
+        }
+
+        .step-content p {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* Accommodations */
+        .accordion {
+            margin: 1.5rem 0;
+        }
+
+        .accordion-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background: var(--light);
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+
+        .accordion-header:hover {
+            background: #e5e7eb;
+        }
+
+        .accordion-header::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-header::after {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 500px;
+        }
+
+        .accordion-content-inner {
+            padding: 1rem 1.25rem;
+        }
+
+        .accordion-content ul {
+            margin-left: 1.25rem;
+        }
+
+        .accordion-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Tips Cards */
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .tip-card {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #bae6fd;
+        }
+
+        .tip-card.do {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-color: #86efac;
+        }
+
+        .tip-card.dont {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            border-color: #fca5a5;
+        }
+
+        .tip-card h4 {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tip-card.do h4 { color: #16a34a; }
+        .tip-card.dont h4 { color: #dc2626; }
+
+        .tip-card ul {
+            margin-left: 1.25rem;
+        }
+
+        .tip-card li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Progress Tracker */
+        .tracker {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .tracker h4 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 0.75rem;
+            background: var(--white);
+            margin-bottom: 0.5rem;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .checklist li:hover {
+            background: #e5e7eb;
+        }
+
+        .checklist input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--secondary);
+        }
+
+        .checklist li.checked {
+            background: #dcfce7;
+            text-decoration: line-through;
+            color: #666;
+        }
+
+        /* Sources */
+        .source {
+            font-size: 0.85rem;
+            color: #6b7280;
+            background: #f9fafb;
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            display: inline-block;
+        }
+
+        .source a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .source a:hover {
+            text-decoration: underline;
+        }
+
+        .sources-section {
+            background: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+        }
+
+        .sources-section h4 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .sources-section ol {
+            margin-left: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .sources-section li {
+            margin-bottom: 0.75rem;
+        }
+
+        /* Quiz */
+        .quiz-container {
+            background: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .quiz-question {
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-question p {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .quiz-options label {
+            display: block;
+            padding: 0.75rem 1rem;
+            background: var(--white);
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+
+        .quiz-options label:hover {
+            border-color: var(--primary);
+        }
+
+        .quiz-options input {
+            margin-right: 0.75rem;
+        }
+
+        .quiz-result {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .quiz-result.correct {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .quiz-result.incorrect {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background 0.2s ease;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.8;
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: #93c5fd;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.75rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            nav a {
+                text-align: center;
+            }
+
+            .timeline {
+                padding-left: 1.5rem;
+            }
+
+            .step {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            nav, .quiz-container, .tracker {
+                display: none;
+            }
+
+            section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🧠 Concussion Recovery Guide</h1>
+        <p>Essential Information for High School Students</p>
+    </header>
+
+    <div class="disclaimer">
+        <strong>⚠️ Important Notice</strong>
+        This guide provides general educational information only and is NOT a substitute for professional medical advice. 
+        Always consult a healthcare provider for diagnosis and treatment.
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="#what-is" class="active">What is a Concussion?</a></li>
+            <li><a href="#symptoms">Symptoms</a></li>
+            <li><a href="#recovery">Recovery Timeline</a></li>
+            <li><a href="#return-to-play">Return to Sports</a></li>
+            <li><a href="#school">Back to School</a></li>
+            <li><a href="#daily-tips">Daily Tips</a></li>
+            <li><a href="#quiz">Knowledge Check</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- What is a Concussion -->
+        <section id="what-is">
+            <h2>📚 What is a Concussion?</h2>
+            <p>A concussion is a type of mild traumatic brain injury (mTBI) caused by a bump, blow, or jolt to the head, or by a hit to the body that causes the head and brain to move rapidly back and forth. This sudden movement can cause the brain to bounce around or twist inside the skull, creating chemical changes and sometimes stretching and damaging brain cells.</p>
+            
+            <div class="source">Source: <a href="https://www.cdc.gov/heads-up/index.html" target="_blank">CDC HEADS UP Campaign</a></div>
+
+            <h3>Key Facts About Concussions</h3>
+            <div class="symptom-grid">
+                <div class="symptom-card">
+                    <h4>🔍 Often Invisible</h4>
+                    <ul>
+                        <li>You can't see a concussion</li>
+                        <li>Most concussions do NOT cause loss of consciousness</li>
+                        <li>CT scans and MRIs often appear normal</li>
+                    </ul>
+                </div>
+                <div class="symptom-card">
+                    <h4>📊 Common in Sports</h4>
+                    <ul>
+                        <li>Football, hockey, lacrosse, soccer have highest rates</li>
+                        <li>Girls have higher rates in soccer and basketball</li>
+                        <li>Can occur in any activity</li>
+                    </ul>
+                </div>
+                <div class="symptom-card">
+                    <h4>⏱️ Recovery Time</h4>
+                    <ul>
+                        <li>Most recover within 2-4 weeks</li>
+                        <li>Teens may take longer than adults</li>
+                        <li>Each concussion is unique</li>
+                    </ul>
+                </div>
+                <div class="symptom-card">
+                    <h4>⚡ Brain Changes</h4>
+                    <ul>
+                        <li>Chemical changes occur in the brain</li>
+                        <li>Brain needs extra energy to heal</li>
+                        <li>Blood flow to brain temporarily decreases</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="source">Sources: <a href="https://kidshealth.org/en/teens/concussions.html" target="_blank">Nemours KidsHealth</a>, <a href="https://www.healthychildren.org/English/health-issues/injuries-emergencies/sports-injuries/Pages/Concussions.aspx" target="_blank">American Academy of Pediatrics</a></div>
+        </section>
+
+        <!-- Symptoms -->
+        <section id="symptoms">
+            <h2>🩺 Recognizing Concussion Symptoms</h2>
+            <p>Concussion symptoms can appear immediately after the injury or may develop over hours or even days. It's important to monitor for any changes.</p>
+
+            <div class="symptom-grid">
+                <div class="symptom-card">
+                    <h4>🤕 Physical Symptoms</h4>
+                    <ul>
+                        <li>Headache or pressure in head</li>
+                        <li>Nausea or vomiting</li>
+                        <li>Balance problems or dizziness</li>
+                        <li>Fatigue or feeling tired</li>
+                        <li>Sensitivity to light or noise</li>
+                        <li>Blurry or double vision</li>
+                    </ul>
+                </div>
+                <div class="symptom-card">
+                    <h4>🧠 Cognitive Symptoms</h4>
+                    <ul>
+                        <li>Difficulty concentrating</li>
+                        <li>Memory problems</li>
+                        <li>Feeling mentally "foggy"</li>
+                        <li>Slower thinking</li>
+                        <li>Confusion</li>
+                        <li>Difficulty following directions</li>
+                    </ul>
+                </div>
+                <div class="symptom-card">
+                    <h4>😔 Emotional Symptoms</h4>
+                    <ul>
+                        <li>Irritability</li>
+                        <li>Sadness or depression</li>
+                        <li>Nervousness or anxiety</li>
+                        <li>More emotional than usual</li>
+                        <li>Mood swings</li>
+                    </ul>
+                </div>
+                <div class="symptom-card">
+                    <h4>😴 Sleep Symptoms</h4>
+                    <ul>
+                        <li>Sleeping more than usual</li>
+                        <li>Sleeping less than usual</li>
+                        <li>Trouble falling asleep</li>
+                        <li>Drowsiness</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="source">Source: <a href="https://www.cdc.gov/heads-up/signs-symptoms/index.html" target="_blank">CDC Signs and Symptoms of Concussion</a></div>
+
+            <div class="emergency-box">
+                <h3>🚨 DANGER SIGNS - Seek Emergency Care Immediately</h3>
+                <p>Call 911 or go to the emergency room if you experience any of the following:</p>
+                <ul>
+                    <li>One pupil larger than the other</li>
+                    <li>Extreme drowsiness or cannot be awakened</li>
+                    <li>A headache that gets worse and does not go away</li>
+                    <li>Slurred speech, weakness, numbness, or decreased coordination</li>
+                    <li>Repeated vomiting or nausea</li>
+                    <li>Convulsions or seizures</li>
+                    <li>Unusual behavior, increased confusion, or restlessness</li>
+                    <li>Loss of consciousness (even briefly)</li>
+                </ul>
+                <div class="source">Source: <a href="https://www.cdc.gov/heads-up/signs-symptoms/index.html" target="_blank">CDC HEADS UP</a></div>
+            </div>
+        </section>
+
+        <!-- Recovery Timeline -->
+        <section id="recovery">
+            <h2>📅 Recovery Timeline</h2>
+            <p>Recovery from a concussion follows a gradual progression. The key is to balance rest with gradual return to activities.</p>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>First 24-48 Hours: Initial Rest Period</h4>
+                    <p>During this acute phase, focus on:</p>
+                    <ul>
+                        <li>Reducing physical and cognitive activities</li>
+                        <li>Limiting screen time (total of ~130 minutes or less)</li>
+                        <li>Getting adequate sleep - it's okay to sleep!</li>
+                        <li>Avoiding any activities that could cause another head injury</li>
+                        <li>Light activities like short walks are generally okay</li>
+                    </ul>
+                    <div class="source">Source: <a href="https://www.concussionalliance.org/recovery-guide" target="_blank">Concussion Alliance Recovery Guidelines</a></div>
+                </div>
+                <div class="timeline-item">
+                    <h4>Days 2-7: Gradual Return to Activities</h4>
+                    <p>After initial rest, begin gradually increasing activity:</p>
+                    <ul>
+                        <li>Start with short periods of light cognitive activity (15-20 minutes)</li>
+                        <li>Take breaks when symptoms increase</li>
+                        <li>Light physical activity like walking is encouraged</li>
+                        <li>Most students can return to school within 1-2 days with accommodations</li>
+                        <li>Avoid activities that worsen symptoms significantly</li>
+                    </ul>
+                    <div class="source">Source: <a href="https://www.cdc.gov/heads-up/guidelines/returning-to-school.html" target="_blank">CDC Returning to School Guidelines</a></div>
+                </div>
+                <div class="timeline-item">
+                    <h4>Weeks 1-4: Progressive Recovery</h4>
+                    <p>Continue gradual progression:</p>
+                    <ul>
+                        <li>Increase school attendance and workload as tolerated</li>
+                        <li>Begin light aerobic exercise if cleared by healthcare provider</li>
+                        <li>Most symptoms should improve during this time</li>
+                        <li>Continue to monitor for symptom changes</li>
+                    </ul>
+                    <div class="source">Source: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6961643/" target="_blank">Concussion Recovery Timeline Study, NIH</a></div>
+                </div>
+                <div class="timeline-item">
+                    <h4>Beyond 4 Weeks: If Symptoms Persist</h4>
+                    <p>If symptoms last longer than 4 weeks:</p>
+                    <ul>
+                        <li>This is considered "persistent symptoms" requiring follow-up</li>
+                        <li>Consult with a concussion specialist</li>
+                        <li>May need referral to neuropsychologist or other specialists</li>
+                        <li>Formal accommodations (504 Plan) may be needed at school</li>
+                    </ul>
+                    <div class="source">Source: <a href="https://www.nationwidechildrens.org/specialties/concussion-center/concussion-toolkit/return-to-learn" target="_blank">Nationwide Children's Hospital</a></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Return to Sports -->
+        <section id="return-to-play">
+            <h2>🏃 6-Step Return to Sports Progression</h2>
+            <p>Athletes should only return to sports with approval from a healthcare provider. The CDC recommends this 6-step graduated return to play protocol. Each step should take a minimum of 24 hours.</p>
+
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number"></div>
+                    <div class="step-content">
+                        <h4>Back to Regular Activities</h4>
+                        <p>Return to normal non-sports activities (like school). No sports activities yet. Must be symptom-free at rest before starting step 2.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number"></div>
+                    <div class="step-content">
+                        <h4>Light Aerobic Exercise</h4>
+                        <p>5-10 minutes of walking, swimming, or stationary cycling at light intensity. No weight lifting or resistance training. Goal is to increase heart rate.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number"></div>
+                    <div class="step-content">
+                        <h4>Sport-Specific Exercise</h4>
+                        <p>Running drills, skating drills. Moderate intensity exercise with body/head movement. No head impact activities.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number"></div>
+                    <div class="step-content">
+                        <h4>Non-Contact Training Drills</h4>
+                        <p>More complex training drills. May start progressive resistance training. No contact with other players.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number"></div>
+                    <div class="step-content">
+                        <h4>Full Contact Practice</h4>
+                        <p>Following medical clearance, participate in normal training activities including contact. Restore confidence and assess functional skills.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number"></div>
+                    <div class="step-content">
+                        <h4>Return to Competition</h4>
+                        <p>Normal game play. Full return to sports without restrictions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="emergency-box" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-color: var(--warning);">
+                <h3 style="color: #92400e;">⚠️ Important Rules</h3>
+                <ul>
+                    <li><strong>Stop and go back one step</strong> if symptoms return or worsen</li>
+                    <li><strong>Wait at least 24 hours</strong> at each step before moving forward</li>
+                    <li><strong>Never return to play on the same day</strong> as a concussion</li>
+                    <li><strong>Get written clearance</strong> from a healthcare provider before returning to contact sports</li>
+                </ul>
+            </div>
+
+            <div class="source">Source: <a href="https://www.cdc.gov/heads-up/guidelines/returning-to-sports.html" target="_blank">CDC 6-Step Return to Play Progression</a>, based on the <a href="https://bjsm.bmj.com/content/57/11/695" target="_blank">6th International Conference on Concussion in Sport - Amsterdam 2022</a></div>
+        </section>
+
+        <!-- Back to School -->
+        <section id="school">
+            <h2>📖 Returning to School</h2>
+            <p>Most students can return to school within 1-2 days after a concussion, though they may need temporary adjustments. Research shows that returning to school (with appropriate support) can actually help recovery and reduce the risk of mental health symptoms.</p>
+
+            <div class="source">Source: <a href="https://www.cdc.gov/heads-up/guidelines/returning-to-school.html" target="_blank">CDC Returning to School After a Concussion</a></div>
+
+            <h3>Common Academic Accommodations</h3>
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">Workload Adjustments</div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>Extended time for assignments and projects</li>
+                                <li>Reduced homework load</li>
+                                <li>Postponed or staggered tests</li>
+                                <li>Shortened school days if needed</li>
+                                <li>Prioritize essential assignments</li>
+                            </ul>
+                            <div class="source">Source: <a href="https://share.upmc.com/2014/04/concussions-academic-accommodations-students/" target="_blank">UPMC Concussion Academic Accommodations</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">Testing Modifications</div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>Extended test-taking time</li>
+                                <li>Quiet room for testing</li>
+                                <li>Tests given in shorter segments</li>
+                                <li>Oral testing instead of written</li>
+                                <li>Option to postpone major exams</li>
+                            </ul>
+                            <div class="source">Source: <a href="https://www.chop.edu/centers-programs/concussion-program/adapting-classroom-concussion" target="_blank">Children's Hospital of Philadelphia</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">Environmental Modifications</div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>Rest breaks in a quiet area (like the nurse's office)</li>
+                                <li>Preferential seating away from windows and bright lights</li>
+                                <li>Sunglasses allowed for light sensitivity</li>
+                                <li>Permission to leave noisy areas (cafeteria, assemblies)</li>
+                                <li>Reduced screen time in class</li>
+                            </ul>
+                            <div class="source">Source: <a href="https://www.chop.edu/centers-programs/concussion-program/adapting-classroom-concussion" target="_blank">Children's Hospital of Philadelphia</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">Classroom Support</div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>Copy of class notes provided</li>
+                                <li>Audio recording of lectures permitted</li>
+                                <li>Buddy system for missed notes/assignments</li>
+                                <li>Check-ins with school nurse or counselor</li>
+                                <li>Tutoring support if needed</li>
+                            </ul>
+                            <div class="source">Source: <a href="https://www.nationwidechildrens.org/specialties/concussion-center/concussion-toolkit/return-to-learn" target="_blank">Nationwide Children's Hospital</a></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">Physical Activity Adjustments</div>
+                    <div class="accordion-content">
+                        <div class="accordion-content-inner">
+                            <ul>
+                                <li>Excused from PE until cleared</li>
+                                <li>Modified recess activities (no contact)</li>
+                                <li>Elevator pass if stairs cause symptoms</li>
+                                <li>Early release from classes to avoid crowded hallways</li>
+                            </ul>
+                            <div class="source">Source: <a href="https://www.chop.edu/centers-programs/concussion-program/managing-concussion-school" target="_blank">CHOP Managing Concussion at School</a></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Tips for Students</h3>
+            <ul>
+                <li><strong>Communicate:</strong> Let your teachers and school nurse know about your concussion</li>
+                <li><strong>Ask for the CDC HEADS UP Letter to Schools</strong> from your healthcare provider</li>
+                <li><strong>Take breaks</strong> when symptoms increase - this is not being "weak"</li>
+                <li><strong>Don't try to catch up all at once</strong> - gradual return is better</li>
+                <li><strong>Stay connected</strong> with friends and classmates</li>
+            </ul>
+        </section>
+
+        <!-- Daily Tips -->
+        <section id="daily-tips">
+            <h2>💡 Daily Recovery Tips</h2>
+            
+            <div class="tips-grid">
+                <div class="tip-card do">
+                    <h4>✅ DO These Things</h4>
+                    <ul>
+                        <li>Get plenty of sleep at night</li>
+                        <li>Keep a regular sleep schedule</li>
+                        <li>Drink plenty of water (stay hydrated)</li>
+                        <li>Eat regular, balanced meals</li>
+                        <li>Take short rest breaks when needed</li>
+                        <li>Light walking and gentle activity</li>
+                        <li>Spend time with supportive friends and family</li>
+                        <li>Tell someone how you're feeling</li>
+                    </ul>
+                </div>
+                <div class="tip-card dont">
+                    <h4>❌ AVOID These Things</h4>
+                    <ul>
+                        <li>Activities that risk another head injury</li>
+                        <li>Excessive screen time (especially first 48 hours)</li>
+                        <li>Alcohol and recreational drugs</li>
+                        <li>Driving until cleared by doctor</li>
+                        <li>Pushing through severe symptoms</li>
+                        <li>Hiding symptoms from adults</li>
+                        <li>All-nighters or irregular sleep</li>
+                        <li>Loud concerts or very noisy environments</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="source">Sources: <a href="https://kidshealth.org/en/teens/concussions.html" target="_blank">Nemours KidsHealth</a>, <a href="https://www.chop.edu/health-resources/how-brain-rest-works-concussion-recovery" target="_blank">CHOP Brain Rest Guidelines</a></div>
+
+            <h3>Sleep Tips for Recovery</h3>
+            <div class="symptom-grid">
+                <div class="symptom-card">
+                    <h4>🌙 Good Sleep Habits</h4>
+                    <ul>
+                        <li>Go to bed and wake up at the same time daily</li>
+                        <li>Keep your room dark and quiet</li>
+                        <li>Avoid screens 1-2 hours before bed</li>
+                        <li>Keep room cool for better sleep</li>
+                        <li>It's okay to sleep extra - your brain is healing!</li>
+                    </ul>
+                </div>
+                <div class="symptom-card">
+                    <h4>☀️ Daytime Strategies</h4>
+                    <ul>
+                        <li>Limit naps to 30-60 minutes in first few days only</li>
+                        <li>After first week, try to avoid daytime naps</li>
+                        <li>Stay upright during the day (don't lie down all day)</li>
+                        <li>Get some natural light exposure</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="source">Source: <a href="https://www.childrensmn.org/educationmaterials/childrensmn/article/17511/concussion-clinic-tips-to-recover-from-a-concussion/" target="_blank">Children's Minnesota Concussion Clinic</a></div>
+
+            <h3>Track Your Recovery</h3>
+            <div class="tracker">
+                <h4>Daily Recovery Checklist</h4>
+                <ul class="checklist" id="dailyChecklist">
+                    <li><input type="checkbox" id="c1"><label for="c1">Got 8+ hours of sleep last night</label></li>
+                    <li><input type="checkbox" id="c2"><label for="c2">Drank plenty of water today</label></li>
+                    <li><input type="checkbox" id="c3"><label for="c3">Ate regular meals</label></li>
+                    <li><input type="checkbox" id="c4"><label for="c4">Took breaks when symptoms increased</label></li>
+                    <li><input type="checkbox" id="c5"><label for="c5">Did some light activity (walking)</label></li>
+                    <li><input type="checkbox" id="c6"><label for="c6">Limited screen time appropriately</label></li>
+                    <li><input type="checkbox" id="c7"><label for="c7">Told an adult how I'm feeling</label></li>
+                    <li><input type="checkbox" id="c8"><label for="c8">Avoided activities that worsen symptoms</label></li>
+                </ul>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">Click items to track your daily progress. This doesn't save - consider keeping a paper journal!</p>
+            </div>
+        </section>
+
+        <!-- Knowledge Quiz -->
+        <section id="quiz">
+            <h2>✏️ Test Your Knowledge</h2>
+            <p>Check your understanding of concussion recovery with these quick questions!</p>
+
+            <div class="quiz-container">
+                <div class="quiz-question" id="q1">
+                    <p>1. When can most students return to school after a concussion?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q1" value="a"> Only after all symptoms are completely gone</label>
+                        <label><input type="radio" name="q1" value="b"> Within 1-2 days, with appropriate accommodations</label>
+                        <label><input type="radio" name="q1" value="c"> At least 2 weeks after the injury</label>
+                        <label><input type="radio" name="q1" value="d"> Immediately, no adjustments needed</label>
+                    </div>
+                    <div class="quiz-result" id="r1"></div>
+                </div>
+
+                <div class="quiz-question" id="q2">
+                    <p>2. If your symptoms come back during the return-to-play progression, you should:</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q2" value="a"> Push through and continue to the next step</label>
+                        <label><input type="radio" name="q2" value="b"> Stop and go back to the previous step after rest</label>
+                        <label><input type="radio" name="q2" value="c"> Return to full competition immediately</label>
+                        <label><input type="radio" name="q2" value="d"> Skip ahead two steps</label>
+                    </div>
+                    <div class="quiz-result" id="r2"></div>
+                </div>
+
+                <div class="quiz-question" id="q3">
+                    <p>3. How long should you limit screen time after a concussion?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q3" value="a"> No screen time for 2 weeks</label>
+                        <label><input type="radio" name="q3" value="b"> Reduce screen time for the first 48 hours, then gradually increase</label>
+                        <label><input type="radio" name="q3" value="c"> Screen time doesn't affect concussion recovery</label>
+                        <label><input type="radio" name="q3" value="d"> Unlimited screen time is fine</label>
+                    </div>
+                    <div class="quiz-result" id="r3"></div>
+                </div>
+
+                <div class="quiz-question" id="q4">
+                    <p>4. Which is a "danger sign" that requires immediate emergency care?</p>
+                    <div class="quiz-options">
+                        <label><input type="radio" name="q4" value="a"> Mild headache</label>
+                        <label><input type="radio" name="q4" value="b"> One pupil larger than the other</label>
+                        <label><input type="radio" name="q4" value="c"> Feeling tired</label>
+                        <label><input type="radio" name="q4" value="d"> Difficulty concentrating</label>
+                    </div>
+                    <div class="quiz-result" id="r4"></div>
+                </div>
+
+                <button class="btn" onclick="checkQuiz()">Check Answers</button>
+            </div>
+        </section>
+
+        <!-- Resources -->
+        <section id="resources">
+            <h2>📋 Quick Reference & Sources</h2>
+            
+            <div class="sources-section">
+                <h4>Primary Sources Used in This Guide:</h4>
+                <ol>
+                    <li><strong>CDC HEADS UP Campaign</strong> - Centers for Disease Control and Prevention. "HEADS UP: Brain Injury Basics." <a href="https://www.cdc.gov/heads-up/index.html" target="_blank">https://www.cdc.gov/heads-up/</a></li>
+                    <li><strong>CDC Return to School Guidelines</strong> - "Returning to School After a Concussion." <a href="https://www.cdc.gov/heads-up/guidelines/returning-to-school.html" target="_blank">https://www.cdc.gov/heads-up/guidelines/returning-to-school.html</a></li>
+                    <li><strong>CDC Return to Sports Guidelines</strong> - "6-Step Return to Play Progression." <a href="https://www.cdc.gov/heads-up/guidelines/returning-to-sports.html" target="_blank">https://www.cdc.gov/heads-up/guidelines/returning-to-sports.html</a></li>
+                    <li><strong>International Concussion in Sport Guidelines (2022)</strong> - Patricios JS, et al. "Consensus statement on concussion in sport: the 6th International Conference on Concussion in Sport–Amsterdam, October 2022." British Journal of Sports Medicine. <a href="https://bjsm.bmj.com/content/57/11/695" target="_blank">https://bjsm.bmj.com/content/57/11/695</a></li>
+                    <li><strong>American Academy of Pediatrics</strong> - HealthyChildren.org. "Concussions in Children & Teens." <a href="https://www.healthychildren.org/English/health-issues/injuries-emergencies/sports-injuries/Pages/Concussions.aspx" target="_blank">https://www.healthychildren.org</a></li>
+                    <li><strong>Nemours KidsHealth</strong> - "Concussions (for Teens)." <a href="https://kidshealth.org/en/teens/concussions.html" target="_blank">https://kidshealth.org/en/teens/concussions.html</a></li>
+                    <li><strong>Children's Hospital of Philadelphia</strong> - CHOP Concussion Program. "Adapting the Classroom for Concussion." <a href="https://www.chop.edu/centers-programs/concussion-program/adapting-classroom-concussion" target="_blank">https://www.chop.edu</a></li>
+                    <li><strong>Concussion Alliance</strong> - "Guidelines for Recovery." <a href="https://www.concussionalliance.org/recovery-guide" target="_blank">https://www.concussionalliance.org/recovery-guide</a></li>
+                    <li><strong>Nationwide Children's Hospital</strong> - "Returning to Learn After Concussion: A Guide for School Professionals." <a href="https://www.nationwidechildrens.org/specialties/concussion-center/concussion-toolkit/return-to-learn" target="_blank">https://www.nationwidechildrens.org</a></li>
+                    <li><strong>NIH/PubMed Central Studies</strong> - Various peer-reviewed research on concussion recovery timelines and protocols. <a href="https://pmc.ncbi.nlm.nih.gov/" target="_blank">https://pmc.ncbi.nlm.nih.gov</a></li>
+                </ol>
+            </div>
+
+            <div style="margin-top: 1.5rem; padding: 1rem; background: #dbeafe; border-radius: 8px;">
+                <h4 style="color: #1e40af; margin-bottom: 0.5rem;">📞 Need Help?</h4>
+                <p>If you or someone you know has a concussion, always consult a healthcare provider. For more resources:</p>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    <li>CDC HEADS UP: <a href="https://www.cdc.gov/heads-up/" target="_blank">www.cdc.gov/heads-up</a></li>
+                    <li>Brain Injury Association of America: <a href="https://www.biausa.org/" target="_blank">www.biausa.org</a> | 1-800-444-6443</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>Disclaimer:</strong> This website provides general educational information only and is not intended to be a substitute for professional medical advice, diagnosis, or treatment.</p>
+        <p>Always seek the advice of your physician or other qualified health provider with any questions you may have regarding a medical condition.</p>
+        <p style="margin-top: 1rem;">© 2026 Concussion Recovery Guide for High School Students | Sources cited throughout</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').slice(1);
+                const target = document.getElementById(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+                
+                // Update active nav
+                document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Accordion functionality
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', function() {
+                const item = this.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all other items
+                document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+                
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Checklist functionality
+        document.querySelectorAll('.checklist input').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                if (this.checked) {
+                    this.parentElement.classList.add('checked');
+                } else {
+                    this.parentElement.classList.remove('checked');
+                }
+            });
+        });
+
+        // Quiz functionality
+        const answers = {
+            q1: 'b',
+            q2: 'b',
+            q3: 'b',
+            q4: 'b'
+        };
+
+        const explanations = {
+            q1: {
+                correct: "Correct! Most students can return to school within 1-2 days with appropriate accommodations. Research shows this can actually help recovery.",
+                incorrect: "Not quite. Most students can return to school within 1-2 days with appropriate accommodations. You don't need to wait until symptoms are completely gone."
+            },
+            q2: {
+                correct: "Correct! If symptoms return, stop the current activity and return to the previous step after symptoms resolve.",
+                incorrect: "Not quite. If symptoms return, you should stop and go back to the previous step after resting. Never push through concussion symptoms."
+            },
+            q3: {
+                correct: "Correct! Research shows limiting screen time in the first 48 hours (to about 130 minutes total) can help recovery, then gradually increase.",
+                incorrect: "Not quite. The recommendation is to reduce screen time for the first 48 hours, then gradually increase as tolerated."
+            },
+            q4: {
+                correct: "Correct! One pupil larger than the other is a danger sign requiring immediate emergency care. This could indicate a more serious brain injury.",
+                incorrect: "Not quite. While the other options are concussion symptoms, one pupil larger than the other is a DANGER SIGN requiring immediate emergency care."
+            }
+        };
+
+        function checkQuiz() {
+            for (let q in answers) {
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                const resultDiv = document.getElementById('r' + q.slice(1));
+                
+                if (selected) {
+                    if (selected.value === answers[q]) {
+                        resultDiv.className = 'quiz-result correct';
+                        resultDiv.textContent = explanations[q].correct;
+                    } else {
+                        resultDiv.className = 'quiz-result incorrect';
+                        resultDiv.textContent = explanations[q].incorrect;
+                    }
+                    resultDiv.style.display = 'block';
+                } else {
+                    resultDiv.className = 'quiz-result incorrect';
+                    resultDiv.textContent = 'Please select an answer.';
+                    resultDiv.style.display = 'block';
+                }
+            }
+        }
+
+        // Update active nav on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('nav a').forEach(a => {
+                a.classList.remove('active');
+                if (a.getAttribute('href').slice(1) === current) {
+                    a.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
